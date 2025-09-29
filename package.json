@@ -1,0 +1,23 @@
+{
+  "name": "static-site-generator",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node rendered-crawler.js --url https://greenunison.com --out dist --depth 3 --concurrency 5 --wait networkidle2 --timeout 300000 --strip-scripts",
+    "basic": "node rendered-crawler.js --url https://greenunison.com --out dist --depth 2 --strip-scripts",
+    "wide-crawl": "node rendered-crawler.js --url https://greenunison.com --out dist --depth 3 --concurrency 5 --wait networkidle0",
+    "regex-crawl": "node rendered-crawler.js --url https://greenunison.com --include \"(/docs|/blog)\" --exclude \"(/admin|/login)\"",
+    "preview": "serve -s dist"
+  },
+  "author": "John Eniola",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cheerio": "^1.1.0",
+    "puppeteer": "^24.22.3"
+  },
+  "devDependencies": {
+    "serve": "^14.2.5"
+  }
+}
